@@ -348,6 +348,37 @@ body.netguest #btnMenu{display:inline-block!important}
 .netq{background:rgba(6,8,18,.35);align-items:flex-end;padding-bottom:64px;pointer-events:auto}.nq-in{width:min(94vw,30em);background:linear-gradient(180deg,#1a2038,#0f1326);border:3px solid #5dff7a;border-radius:12px;box-shadow:0 0 0 3px #0a0d18;padding:.7em;display:flex;flex-direction:column;gap:.45em;cursor:pointer}.nq-k{font-family:'NF',monospace;color:#5dff7a}.nq-t{font-size:.88em;color:#c4cde2}.nq-in small{color:#9aa6c4;font-size:.8em}.netq.g .nq-in{animation:nqg .25s}.netq.b .nq-in{animation:mgsh .25s}@keyframes nqg{50%{border-color:#fff}}
 .netdlg{position:fixed;left:50%;bottom:52px;transform:translateX(-50%);z-index:96;width:min(94vw,34em);background:#f6f4ea;color:#1c2030;border:3px solid #48587a;border-radius:10px;box-shadow:0 0 0 3px #0a0d18;padding:.6em .8em;font-family:'PX',sans-serif;font-size:16px;cursor:pointer}.netdlg b{color:#c0392b}.netdlg p{margin:.2em 0}.netdlg small{color:#7d89a8;font-size:.75em}.netdlg.sys{background:linear-gradient(180deg,#1a2038,#0f1326);color:#e6ebf5;border-color:#ffd23d}.netdlg.sys b{color:#ffd23d}
 .ulv{position:fixed;left:6px;top:4px;z-index:40;font:11px monospace;color:rgba(255,255,255,.45);pointer-events:none}body.ingame .ulv,body.instage .ulv{display:none}body.netguest .ulv{display:block}
+
+/* ---------- controles de celular ---------- */
+body.touch #touch{display:none!important}
+.tc{position:fixed;inset:0;z-index:60;pointer-events:none;display:none;opacity:var(--op,.8);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.tc.show{display:block}
+.tc-pad{position:absolute;left:0;top:14%;bottom:0;width:44%;pointer-events:auto;touch-action:none}
+.tc-base{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(20,26,48,.55) 0 55%,rgba(20,26,48,.35) 56%);border:3px solid rgba(255,255,255,.35);box-shadow:0 0 0 3px rgba(8,10,20,.5);transition:opacity .15s}
+.tc-pad.analog .tc-base:not(.on){opacity:.55}
+.tc-knob{position:absolute;left:50%;top:50%;width:46%;height:46%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff3c4,#ffd23d 55%,#b8901c);border:3px solid #0a0d18;box-shadow:0 3px 0 rgba(0,0,0,.4);transform:translate(-50%,-50%)}
+.tc-base.on .tc-knob{box-shadow:0 0 14px rgba(255,210,61,.7),0 3px 0 rgba(0,0,0,.4)}
+.tc-dp{position:absolute;background:none;border:0;box-shadow:none}
+.tc-dp i,.tc-dp b{position:absolute;background:rgba(20,26,48,.7);border:3px solid rgba(255,255,255,.4)}
+.tc-dp i{width:33%;height:33%;border-radius:8px}.tc-dp i.u{left:33.5%;top:0}.tc-dp i.d{left:33.5%;bottom:0}.tc-dp i.l{left:0;top:33.5%}.tc-dp i.r{right:0;top:33.5%}
+.tc-dp i::after{content:'';position:absolute;left:50%;top:50%;width:0;height:0;border:7px solid transparent;transform:translate(-50%,-50%)}
+.tc-dp i.u::after{border-bottom-color:#fff;margin-top:-4px}.tc-dp i.d::after{border-top-color:#fff;margin-top:4px}.tc-dp i.l::after{border-right-color:#fff;margin-left:-4px}.tc-dp i.r::after{border-left-color:#fff;margin-left:4px}
+.tc-dp i.on{background:#ffd23d;border-color:#fff}.tc-dp b{left:33.5%;top:33.5%;width:33%;height:33%;border:0;background:rgba(20,26,48,.7)}
+.tc-act{position:absolute;inset:0;pointer-events:none}
+.tc-b{position:absolute;pointer-events:auto;touch-action:none;border-radius:50%;border:3px solid rgba(255,255,255,.5);background:radial-gradient(circle at 40% 30%,rgba(60,72,112,.85),rgba(16,20,38,.85));box-shadow:0 0 0 2px rgba(8,10,20,.7),0 3px 0 rgba(0,0,0,.45);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:0;overflow:hidden;color:#fff;-webkit-tap-highlight-color:transparent}
+.tc-b img{width:44%;height:44%;image-rendering:pixelated;pointer-events:none}.tc-b span{font:700 9px/1 'PX',monospace;letter-spacing:.04em;pointer-events:none;text-shadow:0 1px 0 #000}
+.tc-b u{position:absolute;left:0;right:0;bottom:0;height:0;background:rgba(0,0,0,.55);pointer-events:none;text-decoration:none}
+.tc-b.cd{border-color:rgba(255,255,255,.25)}.tc-b.cd img{opacity:.5}
+.tc-b.on{transform:scale(.92);border-color:#ffd23d;background:radial-gradient(circle at 40% 30%,#ffe486,#c99a1c)}
+.tc-atk{border-color:#ffd23d;border-width:4px;background:radial-gradient(circle at 40% 30%,rgba(120,40,40,.9),rgba(50,14,18,.9))}.tc-atk span{font-size:11px}
+.tc-dodge{border-color:#9fe9ff}.tc-pot{border-color:#5cff8a}.tc-soul{border-color:#b388ff}.tc-blood{border-color:#ff4d6d}.tc-excl{border-color:#ff9df5}
+.tc-top{position:absolute;left:50%;top:6px;transform:translateX(-50%);display:flex;gap:6px;pointer-events:auto}
+.tc-top button{display:flex;align-items:center;gap:4px;font:700 11px 'PX',monospace;color:#fff;background:rgba(16,20,38,.82);border:2px solid rgba(255,255,255,.45);border-radius:8px;padding:4px 8px;touch-action:none}.tc-top img{width:14px;height:14px;image-rendering:pixelated}
+.tc-top .g{display:none}.tc.guest .tc-top .g{display:flex}.tc.bico .tc-top{display:none}
+.sp-tc{display:flex;flex-direction:column;gap:.4em;border-top:1px solid #39415c;padding-top:.5em}.sp-tc>b{font-family:'NF',monospace;color:#ffd23d;font-size:.85em}
+.sp-row{display:flex;gap:.35em;align-items:center}.sp-row span{flex:1}.sp-row button{font:inherit;font-size:.8em;color:#fff;background:#232b47;border:2px solid #48587a;border-radius:6px;padding:.15em .5em}.sp-row button.on{border-color:#ffd23d;color:#ffd23d}
+@media (max-height:420px){.tc-b span{font-size:8px}}
+.sndp{max-height:calc(100vh - 54px);overflow:auto}
+body.touch .ach{top:48px!important;bottom:auto!important;right:50%!important;left:auto!important;transform:translateX(50%) scale(.85)!important;transform-origin:top center}
 </style>
 </head>
 <body>
@@ -5001,7 +5032,7 @@ function netGuestDlg(d) { document.querySelectorAll('.netdlg').forEach(x => x.re
 // voltar a entrar sozinho depois que o anfitrião caiu: abre o menu online e fica tentando
 window.addEventListener('load', () => { let ok = false; try { ok = !!sessionStorage.getItem('ul_rejoin'); } catch (e) { } if (!ok) return; let n = 0; const iv = setInterval(() => { const b = document.getElementById('mmO'); if (b) { clearInterval(iv); b.click(); } else if (++n > 100) clearInterval(iv); }, 200); });
 // número da versão na tela, pra dar pra conferir se o app atualizou
-const ULV = 109;
+const ULV = 110;
 window.addEventListener('load', () => { const v = el('div', 'ulv netx', ULV ? 'versão ' + ULV : 'versão de teste'); document.body.appendChild(v); });
 
 // ---------- OS BICOS JOGÁVEIS: rua de verdade, com o mesmo motor de mapa do jogo ----------
@@ -5179,6 +5210,56 @@ function keysPanel() { document.querySelectorAll('.keyp').forEach(x => x.remove(
   const stop = e => { if (wait || e.button >= 2) { e.preventDefault(); e.stopImmediatePropagation(); } };
   function close() { window.removeEventListener('keydown', key, true); w.removeEventListener('mousedown', mouse, true); w.remove(); for (const k in keys) keys[k] = false; }
   window.addEventListener('keydown', key, true); w.addEventListener('mousedown', mouse, true); w.addEventListener('contextmenu', stop, true); w.addEventListener('auxclick', stop, true); w.addEventListener('mouseup', stop, true); draw(); }
+
+// ---------- CELULAR: analógico ou setas + botões redesenhados ----------
+// Tudo vira tecla de verdade (keydown/keyup), então funciona igual no jogo, nos bicos e na tela do parceiro.
+const TCFG = Object.assign({ mode: 'analog', size: 'M', op: .8 }, (() => { try { return JSON.parse(localStorage.getItem('ul_touch') || '{}'); } catch (e) { return {}; } })());
+const TC_DEF = { up: 'KeyW', down: 'KeyS', left: 'KeyA', right: 'KeyD', atk: 'KeyJ', skill: 'KeyK', class: 'KeyL', soul: 'KeyU', excl: 'KeyI', blood: 'KeyO', dodge: 'Space', pot: 'KeyQ', use: 'KeyE' };
+function tcCode(a) { for (const c in KEYMAP) if (KEYMAP[c] === a && !/^Mouse/.test(c)) return c; return TC_DEF[a]; }
+function tcKey(code, down) { if (!code) return; const ev = new KeyboardEvent(down ? 'keydown' : 'keyup', { code, key: code === 'Space' ? ' ' : code.replace(/^Key/, '').toLowerCase(), bubbles: true, cancelable: true }); document.dispatchEvent(ev); }
+function tcSave() { try { localStorage.setItem('ul_touch', JSON.stringify(TCFG)); } catch (e) { } }
+const TC = { dirs: {}, btn: {}, on: false };
+function tcDirs(nx, ny) { const want = {}, m = Math.hypot(nx, ny); if (m > .28) { const x = nx / m, y = ny / m; if (x > .38) want.right = 1; if (x < -.38) want.left = 1; if (y > .38) want.down = 1; if (y < -.38) want.up = 1; }
+  for (const d of ['up', 'down', 'left', 'right']) { if (want[d] && !TC.dirs[d]) { TC.dirs[d] = tcCode(d); tcKey(TC.dirs[d], 1); } else if (!want[d] && TC.dirs[d]) { tcKey(TC.dirs[d], 0); delete TC.dirs[d]; } } }
+function tcRelease() { tcDirs(0, 0); for (const id in TC.btn) { tcKey(TC.btn[id].code, 0); TC.btn[id].el.classList.remove('on'); } TC.btn = {}; }
+// botões: [ação, ícone, nome, dx, dy (a partir do golpe), diâmetro]
+const TC_BTNS = [['atk', 'sword', 'GOLPE', 0, 0, 84], ['dodge', 'wind', 'ESQUIVA', 100, -8, 58], ['skill', 'spark', 'ARMA', -4, 96, 58], ['class', 'target', 'CLASSE', 70, 72, 58],
+  ['use', 'hand', 'USAR', 164, -10, 46], ['pot', 'potion', 'POÇÃO', 150, 54, 46], ['soul', 'ghost', 'ALMAS', 220, 40, 46], ['excl', 'excl', 'ECO', 210, 96, 46], ['blood', 'drop', 'BRAÇO', 148, 112, 46]];
+function tcBuild() { document.querySelectorAll('#tc').forEach(x => x.remove()); const old = document.getElementById('touch'); if (old) old.style.display = 'none';
+  const sc = { P: .84, M: 1, G: 1.2 }[TCFG.size] || 1, w = el('div', 'tc'); w.id = 'tc'; w.style.setProperty('--op', TCFG.op);
+  const pad = el('div', 'tc-pad ' + TCFG.mode); pad.innerHTML = TCFG.mode === 'dpad' ? '<div class="tc-dp"><i class="u"></i><i class="d"></i><i class="l"></i><i class="r"></i><b></b></div>' : '<div class="tc-base"><div class="tc-knob"></div></div>'; w.appendChild(pad);
+  const base = pad.firstChild, knob = pad.querySelector('.tc-knob'), R = 62 * sc; base.style.width = base.style.height = (2 * R) + 'px'; const home = () => { base.style.left = (28 + 14 * sc) + 'px'; base.style.bottom = (44 + 10 * sc) + 'px'; base.style.top = 'auto'; if (knob) knob.style.transform = 'translate(-50%,-50%)'; base.classList.remove('on'); }; home();
+  let pid = null, cx = 0, cy = 0;
+  pad.addEventListener('pointerdown', e => { if (pid !== null) return; pid = e.pointerId; try { pad.setPointerCapture(pid); } catch (x) { } e.preventDefault();
+    if (TCFG.mode === 'analog') { cx = e.clientX; cy = e.clientY; base.style.left = (cx - R) + 'px'; base.style.top = (cy - R) + 'px'; base.style.bottom = 'auto'; } else { const r = base.getBoundingClientRect(); cx = r.left + R; cy = r.top + R; }
+    base.classList.add('on'); move(e); });
+  const move = e => { if (e.pointerId !== pid) return; e.preventDefault(); let dx = e.clientX - cx, dy = e.clientY - cy; const m = Math.hypot(dx, dy); if (TCFG.mode === 'analog' && m > R * 1.35) { cx += dx * (1 - R * 1.35 / m); cy += dy * (1 - R * 1.35 / m); base.style.left = (cx - R) + 'px'; base.style.top = (cy - R) + 'px'; dx = e.clientX - cx; dy = e.clientY - cy; } const k = Math.min(1, R / (Math.hypot(dx, dy) || 1)); if (knob) knob.style.transform = `translate(calc(-50% + ${dx * k}px),calc(-50% + ${dy * k}px))`; tcDirs(dx / R, dy / R); if (TCFG.mode === 'dpad') { const s = TC.dirs; base.querySelectorAll('i').forEach(i => i.classList.toggle('on', !!s[{ u: 'up', d: 'down', l: 'left', r: 'right' }[i.className.split(' ')[0]]])); } };
+  const up = e => { if (e.pointerId !== pid) return; pid = null; tcDirs(0, 0); base.querySelectorAll('i').forEach(i => i.classList.remove('on')); home(); };
+  pad.addEventListener('pointermove', move); pad.addEventListener('pointerup', up); pad.addEventListener('pointercancel', up);
+  const rb = el('div', 'tc-act'); w.appendChild(rb); const R0 = 22, B0 = 24;
+  for (const [a, ic, nm, dx, dy, d0] of TC_BTNS) { const d = d0 * sc, b = el('button', 'tc-b tc-' + a); b.dataset.a = a; b.style.width = b.style.height = d + 'px'; b.style.right = (R0 + (44 * sc - d / 2) + dx * sc) + 'px'; b.style.bottom = (B0 + (44 * sc - d / 2) + dy * sc) + 'px'; b.innerHTML = `<img src="${ICO[ic] || ICO.dot}" alt=""><span>${nm}</span><u></u>`; rb.appendChild(b);
+    b.addEventListener('pointerdown', e => { e.preventDefault(); try { b.setPointerCapture(e.pointerId); } catch (x) { } const code = tcCode(a); TC.btn[e.pointerId] = { code, el: b }; b.classList.add('on'); tcKey(code, 1); if (navigator.vibrate) try { navigator.vibrate(a === 'atk' ? 8 : 12); } catch (x) { } });
+    const off = e => { const t = TC.btn[e.pointerId]; if (!t) return; delete TC.btn[e.pointerId]; tcKey(t.code, 0); b.classList.remove('on'); }; b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('contextmenu', e => e.preventDefault()); }
+  const top = el('div', 'tc-top'); top.innerHTML = '<button data-c="KeyM"><img src="' + ICO.compass + '" alt="">MAPA</button><button data-c="KeyT" class="g"><img src="' + ICO.bubble + '" alt="">FALAR</button>'; w.appendChild(top);
+  top.querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); tcKey(b.dataset.c, 1); setTimeout(() => tcKey(b.dataset.c, 0), 60); }));
+  document.body.appendChild(w); }
+// o que aparece em cada momento
+function tcState() { const w = document.getElementById('tc'); if (!w) return; const guest = NET.role === 'guest' && NET.ok, bico = !!document.querySelector('.mg-cv'), stage = typeof mode !== 'undefined' && mode === 'stage' && !!S;
+  const cover = document.querySelector('.choice, .dlg, .sysmsg, .netficha, .netshop, .netcls, .netsay, .bigmap, .keyp, .sndp, .menu, .overlay, .ovl, .tvcut, .dive, .qte, .netq, .duo:not(.ghome) .du-o, .cards2, .netdlg');
+  const show = !cover && (bico || (guest ? true : stage)) && !(document.body.classList.contains('netguest') && !guest);
+  w.classList.toggle('show', show); if (!show && TC.on) tcRelease(); TC.on = show; if (!show) return; w.classList.toggle('bico', bico); w.classList.toggle('guest', guest);
+  const vis = { atk: 1, dodge: !bico, skill: !bico, class: !bico, use: 1, pot: !bico, soul: 0, excl: 0, blood: 0 };
+  if (!bico) { if (guest) { const k = (NET.st && NET.st.kit) || ''; vis.soul = k === 'ceifeiro' || k === 'ancora'; } else if (typeof P !== 'undefined' && P) { vis.soul = P.cls === 'ceifeiro' && P.souls && P.souls.length; vis.excl = P.excl && P.excl.eco; vis.blood = !!P.bloodArm; } }
+  const cd = !guest && stage && S.pl && S.pl.cd ? S.pl.cd : null, CDMAX = { skill: 8, class: 12, soul: 22, excl: 30, blood: 8, dodge: .9 };
+  w.querySelectorAll('.tc-b').forEach(b => { const a = b.dataset.a; b.style.display = vis[a] ? '' : 'none'; const u = b.querySelector('u'); const c = cd && cd[a] > 0 ? Math.min(1, cd[a] / (CDMAX[a] || 10)) : 0; u.style.height = (c * 100) + '%'; b.classList.toggle('cd', c > 0); });
+  const lb = w.querySelector('.tc-atk span'); if (lb) lb.textContent = bico ? 'AÇÃO' : 'GOLPE'; const ub = w.querySelector('.tc-use span'); if (ub) ub.textContent = bico ? 'E' : 'USAR'; }
+function tcIsTouch() { return 'ontouchstart' in window || navigator.maxTouchPoints > 0 || /[?#&]touch\b/.test(location.href); }
+window.addEventListener('load', () => { if (!tcIsTouch()) return; document.body.classList.add('touch'); tcBuild(); setInterval(tcState, 150); window.addEventListener('blur', tcRelease); document.addEventListener('visibilitychange', () => { if (document.hidden) tcRelease(); }); });
+// opções no painel de som e controles
+{ const _sp = sndPanel; sndPanel = function () { _sp(); const w = document.querySelector('.sndp'); if (!w || !tcIsTouch()) return; const box = el('div', 'sp-tc'); box.innerHTML = `<b>CELULAR</b><div class="sp-row"><span>Andar com</span><button data-m="analog">ANALÓGICO</button><button data-m="dpad">SETAS</button></div><div class="sp-row"><span>Tamanho</span><button data-s="P">P</button><button data-s="M">M</button><button data-s="G">G</button></div><label><span>Transparência</span><input type="range" id="spOp" min="35" max="100" value="${Math.round(TCFG.op * 100)}"><i>${Math.round(TCFG.op * 100)}%</i></label>`;
+    const k = w.querySelector('#spK'); w.insertBefore(box, k || w.lastChild); const mark = () => { box.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === TCFG.mode)); box.querySelectorAll('[data-s]').forEach(b => b.classList.toggle('on', b.dataset.s === TCFG.size)); }; mark();
+    box.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { TCFG.mode = b.dataset.m; tcSave(); tcBuild(); mark(); }); box.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { TCFG.size = b.dataset.s; tcSave(); tcBuild(); mark(); });
+    const o = box.querySelector('#spOp'); o.oninput = () => { TCFG.op = o.value / 100; o.nextElementSibling.textContent = o.value + '%'; const t = document.getElementById('tc'); if (t) t.style.setProperty('--op', TCFG.op); tcSave(); }; }; }
 
 // ================= MAIN =================
 let last = 0; const MenuCam = { x: 0, y: 0 };
