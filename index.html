@@ -1,1 +1,34 @@
-<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ULTIMO LOGIN</title><meta http-equiv="refresh" content="0;url=jogo.html"><a href="jogo.html">Abrir o jogo</a>
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ÚLTIMO LOGIN · baixar e jogar</title>
+<script>if(('ontouchstart' in window||navigator.maxTouchPoints>0)&&!/[?&]site\b/.test(location.search))location.replace('jogo.html');</script>
+<style>
+@import url('https://cdn.jsdelivr.net/npm/@fontsource/jersey-15@5/index.css');
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0a0d18;color:#e6ebf5;font:17px/1.45 system-ui,'Segoe UI',sans-serif}
+body{background:radial-gradient(ellipse at 50% -10%,#24305a 0,#0a0d18 60%);display:flex;justify-content:center;padding:6vh 18px 40px}
+main{width:min(100%,46rem);display:flex;flex-direction:column;gap:22px}
+h1{font:400 clamp(48px,9vw,84px)/.9 'Jersey 15',monospace;letter-spacing:.06em;margin:0;color:#ffd23d;text-shadow:0 4px 0 #6b4b00}
+.sub{color:#aab5d0;margin:-6px 0 0}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:640px){.cards{grid-template-columns:1fr}}
+.c{background:linear-gradient(180deg,#1a2038,#0f1326);border:3px solid #39415c;border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.c h2{font:400 28px 'Jersey 15',monospace;margin:0;letter-spacing:.04em}.c p{margin:0;color:#c4cde2;font-size:15px}
+.btn{display:block;text-align:center;font:400 26px 'Jersey 15',monospace;letter-spacing:.06em;text-decoration:none;color:#0a0d18;background:#ffd23d;border-radius:10px;padding:10px 14px;box-shadow:0 5px 0 #8a6a0a;margin-top:auto}
+.btn:hover{filter:brightness(1.08)}.btn.b2{background:#5dff7a;box-shadow:0 5px 0 #1c7a33}
+small{color:#7d89a8}
+ol{margin:0;padding-left:1.2em;color:#c4cde2;font-size:15px}li{margin:.25em 0}b{color:#fff}
+.v{color:#7d89a8;font-size:14px}
+</style></head><body><main>
+<h1>ÚLTIMO LOGIN</h1>
+<p class="sub">RPG em pixel, solo ou a dois pela internet.</p>
+<div class="cards">
+ <div class="c"><h2>BAIXAR PARA WINDOWS</h2><p>App próprio, sem navegador. Instala uma vez: depois ele se atualiza sozinho toda vez que abre.</p><a class="btn" href="https://github.com/ggagliardo02/ultimo-login/releases/latest/download/ULTIMO-LOGIN-Windows.zip">BAIXAR (150 MB)</a></div>
+ <div class="c"><h2>JOGAR NO NAVEGADOR</h2><p>Abre na hora, no PC ou no celular (deitado). Nada pra instalar.</p><a class="btn b2" href="jogo.html">JOGAR AGORA</a></div>
+</div>
+<div class="c"><h2>COMO INSTALAR NO WINDOWS</h2><ol>
+<li>Baixe o arquivo e abra o ZIP.</li>
+<li>Dê dois cliques em <b>Instalar.bat</b>. Ele cria o atalho na Área de Trabalho.</li>
+<li>Se aparecer <b>"O Windows protegeu o computador"</b>, clique em <b>Mais informações</b> e depois em <b>Executar assim mesmo</b>. Aparece porque o app não tem assinatura paga.</li>
+</ol><small>Cada lugar guarda o seu save: o app, o navegador e o celular são separados.</small></div>
+<p class="v" id="v"></p>
+</main>
+<script>fetch('versao.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{document.getElementById('v').textContent='Versão do jogo no ar: '+j.n}).catch(()=>{})</script>
+</body></html>
