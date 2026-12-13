@@ -20,7 +20,7 @@ ol{margin:0;padding-left:1.2em;color:#c4cde2;font-size:15px}li{margin:.25em 0}b{
 <h1>ÚLTIMO LOGIN</h1>
 <p class="sub">RPG em pixel, solo ou a dois pela internet.</p>
 <div class="cards">
- <div class="c"><h2>BAIXAR PARA WINDOWS</h2><p>App próprio, sem navegador. Instala uma vez: depois ele se atualiza sozinho toda vez que abre.</p><a class="btn" href="https://github.com/ggagliardo02/ultimo-login/releases/latest/download/ULTIMO-LOGIN-Windows.zip">BAIXAR (150 MB)</a></div>
+ <div class="c"><h2>BAIXAR PARA WINDOWS</h2><p>App próprio, sem navegador. Instala uma vez: depois ele se atualiza sozinho toda vez que abre.</p><a class="btn" id="dl" href="#">BAIXAR (150 MB)</a><small id="dls"></small></div>
  <div class="c"><h2>JOGAR NO NAVEGADOR</h2><p>Abre na hora, no PC ou no celular (deitado). Nada pra instalar.</p><a class="btn b2" href="jogo.html">JOGAR AGORA</a></div>
 </div>
 <div class="c"><h2>COMO INSTALAR NO WINDOWS</h2><ol>
@@ -31,4 +31,11 @@ ol{margin:0;padding-left:1.2em;color:#c4cde2;font-size:15px}li{margin:.25em 0}b{
 <p class="v" id="v"></p>
 </main>
 <script>fetch('versao.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{document.getElementById('v').textContent='Versão do jogo no ar: '+j.n}).catch(()=>{})</script>
-</body></html>
+<script>
+// o arquivo fica em duas partes (o GitHub não aceita um arquivo só desse tamanho); o navegador junta e salva como um zip
+const dl=document.getElementById('dl'),st=document.getElementById('dls');let busy=0;
+dl.onclick=async e=>{e.preventDefault();if(busy)return;busy=1;const parts=['dl/app.part1','dl/app.part2'],T=150330394;let got=0;const bufs=[];
+ try{for(const p of parts){const r=await fetch(p,{cache:'no-store'});if(!r.ok)throw new Error('HTTP '+r.status);const rd=r.body.getReader();for(;;){const {done,value}=await rd.read();if(done)break;bufs.push(value);got+=value.length;dl.textContent='BAIXANDO… '+Math.floor(got/T*100)+'%';}}
+  if(got!==T)throw new Error('veio incompleto');const b=new Blob(bufs,{type:'application/zip'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download='ULTIMO-LOGIN-Windows.zip';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove()},60000);dl.textContent='BAIXADO ✓';st.textContent='O arquivo foi para a pasta Downloads.';}
+ catch(x){dl.textContent='TENTAR DE NOVO';st.textContent='Falhou ('+x.message+'). Confira a internet e clique de novo.';}busy=0;};
+</script></body></html>
